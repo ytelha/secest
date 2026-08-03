@@ -60,7 +60,7 @@ knowing who lied; 3 and the majority wins. That is `d = 1, 2, 3` at `q = 1`. Two
 get missed: **falsifying is twice as cheap as jamming** (`⌈d/2⌉` versus `d` sensors), and **past
 `q_max` the failure is silent** — the optimal decoder returns a unique, confident, wrong answer.
 
-Full treatment: [`docs/guide.md`](docs/guide.md).
+Full treatment: [`docs/guide.md`](docs/guide.md) (also as Word: [`docs/guide.docx`](docs/guide.docx), 41 pages).
 
 ---
 
@@ -161,6 +161,7 @@ secest/
 │   └── reference_solver.py  standalone d solver, kept as an independent cross-check
 └── docs/
     ├── guide.md           the complete guide (21 sections)
+    ├── guide.docx         the same, as Word (41 pages, linked TOC)
     ├── literature.md      annotated bibliography
     └── residual-detection.md  Kalman-residual architectures assessed
 ```
