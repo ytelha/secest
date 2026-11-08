@@ -51,7 +51,7 @@ sensor attacks only, attack support fixed over the window, noise-free except in
 from __future__ import annotations
 
 __version__ = "0.1.0"
-__author__ = "built with Claude"
+__author__ = "Youssef Telha"
 
 from . import attacks, common, detection, examples, identification, reconstruction, resilience
 from .common import (DEFAULT_TOL, LinearSystem, block_support, intersect_kernel,
