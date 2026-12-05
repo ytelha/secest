@@ -1,7 +1,7 @@
 """
 Test suite for :mod:`secest`.
 
-Run with ``pytest``, or directly:  ``python -m secest.tests.test_secest``.
+Run with ``pytest``, or directly:  ``python tests/test_secest.py``.
 
 Every numeric expectation here was cross-checked against an independent
 implementation before being written down.
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 import sys
+from unittest import SkipTest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -229,8 +230,10 @@ def test_syndrome_projects_out_the_state():
 def test_l1_decoder_if_scipy_present():
     try:
         import scipy  # noqa: F401
-    except Exception:
-        return
+    except ModuleNotFoundError as exc:
+        if exc.name != "scipy":
+            raise
+        raise SkipTest("optional SciPy dependency unavailable") from exc
     sys = examples.modal_example()
     x = np.array([1., -2., 0.5, 3.])
     E = attacks.random_attack(sys, [1], scale=30.0, rng=np.random.default_rng(1))
@@ -324,14 +327,18 @@ def _run_all():
     fns = [v for k, v in sorted(globals().items())
            if k.startswith("test_") and callable(v)]
     failed = 0
+    skipped = 0
     for f in fns:
         try:
             f()
             print(f"  PASS  {f.__name__}")
+        except SkipTest as exc:
+            skipped += 1
+            print(f"  SKIP  {f.__name__}: {exc}")
         except Exception as exc:
             failed += 1
             print(f"  FAIL  {f.__name__}: {type(exc).__name__}: {exc}")
-    print(f"\n{len(fns) - failed}/{len(fns)} passed")
+    print(f"\n{len(fns) - failed - skipped} passed, {skipped} skipped, {failed} failed")
     return failed
 
 

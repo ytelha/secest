@@ -5,7 +5,9 @@ adversary. Implements the framework of Fawzi, Tabuada & Diggavi, *Secure estimat
 cyber-physical systems under adversarial attacks*, IEEE TAC 59(6), 2014, plus the sparse-observability,
 security-index and residual-detection literature that grew around it.
 
-Pure NumPy. SciPy optional (only for the `ℓ1` decoder). 23/23 tests passing.
+In the noise-free four-state simulation, the decoder **recovered all four state values with two of eight sensor channels corrupted**. The test compares the recovered vector with the known initial state and checks that three identification methods locate the same two channels. [Recovery test](tests/test_secest.py) · [Sensor model](secest/examples.py)
+
+The core uses NumPy. The optional ℓ1 decoder uses SciPy.
 
 ```python
 import secest
